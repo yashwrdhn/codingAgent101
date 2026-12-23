@@ -1,15 +1,14 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"os"
-	"context"
-
-	
 
 	"harness/internal/cli"
-	"harness/internal/llm"
 	"harness/internal/conversations"
+	"harness/internal/llm"
+	"harness/internal/tools"
 )
 
 type Config struct {
@@ -18,6 +17,8 @@ type Config struct {
 }
 
 func main(){
+	closeLog := initLogger()
+	defer closeLog()
 	fmt.Println("bello")
 
 	cfg, err := LoadConfig()
@@ -40,8 +41,16 @@ func main(){
 	repo := conversation.NewInMemoryRepository()
 	mgr := conversation.NewManager(repo)
 
+	registry := tools.NewRegistry()
+	if err := registry.Register(tools.NewReadFileTool()); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	// registry.Register(tools.NewEditFileTool())
+	// registry.Register(tools.NewExecuteCommandTool())
+
 	if len(os.Args) == 1{
-		handler := cli.Loop{Provider: provider, Manager: mgr}
+		handler := cli.Loop{Provider: provider, Manager: mgr, Registry: registry}
 		if err := handler.Run(ctx); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)

@@ -3,7 +3,7 @@ package llm
 import (
 	"context"
 
-	"harness/internal/conversations"
+	"harness/internal/types"
 )
 
 type Provider interface {
@@ -11,11 +11,12 @@ type Provider interface {
 }
 
 type Request struct {
-	Prompt   string
-	Model    string
-	Messages []conversation.Message
+	Model           string
+	Messages        []types.Message
+	ToolDefinitions []types.ToolDefinition
 }
 
 type Response struct {
-	Text string
+	Text      string
+	ToolCalls []types.ToolCall
 }

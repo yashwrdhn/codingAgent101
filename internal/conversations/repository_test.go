@@ -4,6 +4,8 @@ import (
 	"context"
 	"testing"
 
+	"harness/internal/types"
+
 	"github.com/google/uuid"
 )
 
@@ -18,13 +20,13 @@ func TestNilInputsAndMissingThreads(t *testing.T) {
 		if _, err := nilMgr.CreateThread(ctx, "nil repo"); err == nil {
 			t.Fatal("expected error for nil repository on CreateThread, got nil")
 		}
-		if _, err := nilMgr.GetThread(ctx, ThreadID(uuid.New())); err == nil {
+		if _, err := nilMgr.GetThread(ctx, types.ThreadID(uuid.New())); err == nil {
 			t.Fatal("expected error for nil repository on GetThread, got nil")
 		}
-		if err := nilMgr.AddMessage(ctx, ThreadID(uuid.New()), "hi", RoleUser); err == nil {
+		if err := nilMgr.AddMessage(ctx, types.ThreadID(uuid.New()), "hi", types.RoleUser); err == nil {
 			t.Fatal("expected error for nil repository on AddMessage, got nil")
 		}
-		if _, err := nilMgr.GetMessages(ctx, ThreadID(uuid.New())); err == nil {
+		if _, err := nilMgr.GetMessages(ctx, types.ThreadID(uuid.New())); err == nil {
 			t.Fatal("expected error for nil repository on GetMessages, got nil")
 		}
 	})
@@ -33,24 +35,24 @@ func TestNilInputsAndMissingThreads(t *testing.T) {
 		if _, err := repo.CreateThread(ctx, nil); err == nil {
 			t.Fatal("expected error for nil thread, got nil")
 		}
-		if _, err := repo.GetThread(ctx, ThreadID(uuid.Nil)); err == nil {
+		if _, err := repo.GetThread(ctx, types.ThreadID(uuid.Nil)); err == nil {
 			t.Fatal("expected error for zero ThreadID on GetThread, got nil")
 		}
 		if err := repo.AddMessage(ctx, nil); err == nil {
 			t.Fatal("expected error for nil message, got nil")
 		}
-		if _, err := repo.GetMessages(ctx, ThreadID(uuid.Nil)); err == nil {
+		if _, err := repo.GetMessages(ctx, types.ThreadID(uuid.Nil)); err == nil {
 			t.Fatal("expected error for zero ThreadID on GetMessages, got nil")
 		}
 	})
 
 	t.Run("missing thread", func(t *testing.T) {
-		missingID := ThreadID(uuid.New())
+		missingID := types.ThreadID(uuid.New())
 
 		if _, err := mgr.GetThread(ctx, missingID); err == nil {
 			t.Fatalf("expected error for missing thread %s on GetThread, got nil", missingID)
 		}
-		if err := mgr.AddMessage(ctx, missingID, "orphan", RoleUser); err == nil {
+		if err := mgr.AddMessage(ctx, missingID, "orphan", types.RoleUser); err == nil {
 			t.Fatalf("expected error for missing thread %s on AddMessage, got nil", missingID)
 		}
 		if _, err := mgr.GetMessages(ctx, missingID); err == nil {
@@ -69,7 +71,7 @@ func TestSliceIsolation(t *testing.T) {
 		t.Fatalf("CreateThread failed: %v", err)
 	}
 
-	if err := mgr.AddMessage(ctx, created.ID, "first message", RoleUser); err != nil {
+	if err := mgr.AddMessage(ctx, created.ID, "first message", types.RoleUser); err != nil {
 		t.Fatalf("AddMessage failed: %v", err)
 	}
 
@@ -83,7 +85,7 @@ func TestSliceIsolation(t *testing.T) {
 
 	// Mutate returned slice element and append to it.
 	gotMsgs[0].Content = "mutated by caller"
-	gotMsgs = append(gotMsgs, Message{
+	gotMsgs = append(gotMsgs, types.Message{
 		ID:       uuid.New(),
 		ThreadID: created.ID,
 		Role:     "assistant",

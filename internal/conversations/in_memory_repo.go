@@ -1,23 +1,25 @@
 package conversation 
 
-import(
-	"fmt"
+import (
 	"context"
+	"fmt"
+
+	"harness/internal/types"
 
 	"github.com/google/uuid"
 )
 
 type InMemoryRepository struct {
-	Threads map[ThreadID]Thread
+	Threads map[types.ThreadID]types.Thread
 }
 
-func NewInMemoryRepository() *InMemoryRepository { 
+func NewInMemoryRepository() *InMemoryRepository {
 	return &InMemoryRepository{
-		Threads : make(map[ThreadID]Thread),
+		Threads: make(map[types.ThreadID]types.Thread),
 	}
 }
 
-func (r *InMemoryRepository) CreateThread(ctx context.Context, thread *Thread) (*Thread, error){
+func (r *InMemoryRepository) CreateThread(ctx context.Context, thread *types.Thread) (*types.Thread, error) {
 	if thread == nil{
 		return nil, fmt.Errorf("thread is required")
 	}
@@ -27,8 +29,8 @@ func (r *InMemoryRepository) CreateThread(ctx context.Context, thread *Thread) (
 	return &created, nil 
 }
 
-func (r *InMemoryRepository)  GetThread(ctx context.Context, id ThreadID) (*Thread, error) {
-	if id == ThreadID(uuid.Nil) {
+func (r *InMemoryRepository) GetThread(ctx context.Context, id types.ThreadID) (*types.Thread, error) {
+	if id == types.ThreadID(uuid.Nil) {
 		return nil, fmt.Errorf("thread id is null")
 	}
 
@@ -40,7 +42,7 @@ func (r *InMemoryRepository)  GetThread(ctx context.Context, id ThreadID) (*Thre
 	return &copied , nil
 }
 
-func (r *InMemoryRepository) AddMessage(ctx context.Context, msg *Message) error {
+func (r *InMemoryRepository) AddMessage(ctx context.Context, msg *types.Message) error {
 
 	if msg == nil{
 		return fmt.Errorf("message is required")
@@ -58,15 +60,15 @@ func (r *InMemoryRepository) AddMessage(ctx context.Context, msg *Message) error
 } 
 
 
-func (r *InMemoryRepository) GetMessages(ctx context.Context, threadID ThreadID) ([]Message, error){
-	if threadID == ThreadID(uuid.Nil) {
+func (r *InMemoryRepository) GetMessages(ctx context.Context, threadID types.ThreadID) ([]types.Message, error) {
+	if threadID == types.ThreadID(uuid.Nil) {
 		return nil, fmt.Errorf("Thread ID %s is required", threadID)
 	}
 	thread, ok := r.Threads[threadID]
 	if !ok {
 		return nil, fmt.Errorf("Thread ID %s not found in store", threadID)
 	}
-	msgs := make([]Message, len(thread.Messages))
+	msgs := make([]types.Message, len(thread.Messages))
 	copy(msgs, thread.Messages)
 	return msgs, nil
 }

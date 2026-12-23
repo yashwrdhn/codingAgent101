@@ -16,12 +16,20 @@ type fakeProvider struct {
 	fn      func(ctx context.Context, req llm.Request) (llm.Response, error)
 }
 
+func lastMessageContent(req llm.Request) string {
+	if len(req.Messages) == 0 {
+		return ""
+	}
+	return req.Messages[len(req.Messages)-1].Content
+}
+
 func (f *fakeProvider) Generate(ctx context.Context, req llm.Request) (llm.Response, error) {
-	f.prompts = append(f.prompts, req.Prompt)
+	prompt := lastMessageContent(req)
+	f.prompts = append(f.prompts, prompt)
 	if f.fn != nil {
 		return f.fn(ctx, req)
 	}
-	return llm.Response{Text: "echo: " + req.Prompt}, nil
+	return llm.Response{Text: "echo: " + prompt}, nil
 }
 
 func newTestManager() *conversation.Manager {
@@ -120,7 +128,7 @@ func TestLoopProviderErrorContinues(t *testing.T) {
 	var out bytes.Buffer
 	provider := &fakeProvider{
 		fn: func(ctx context.Context, req llm.Request) (llm.Response, error) {
-			if req.Prompt == "fail" {
+			if lastMessageContent(req) == "fail" {
 				return llm.Response{}, errors.New("boom")
 			}
 			return llm.Response{Text: "recovered"}, nil

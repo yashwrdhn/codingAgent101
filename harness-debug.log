@@ -1,0 +1,1199 @@
+=== 2026-12-23T20:26:31+05:30 [DEBUG] ===
+gemini request
+{
+  "config": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "be wise"
+        }
+      ],
+      "role": "user"
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "description": "Read the contents of a file.",
+            "name": "read_file",
+            "parametersJsonSchema": {
+              "properties": {
+                "path": {
+                  "description": "Path of the file to read",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "hello"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "gemini-2.5-flash"
+}
+
+=== 2026-12-23T20:26:39+05:30 [DEBUG] ===
+gemini raw response
+{
+  "sdkHttpResponse": {
+    "headers": {
+      "Alt-Svc": [
+        "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ],
+      "Date": [
+        "Wed, 23 Dec 2026 14:56:39 GMT"
+      ],
+      "Server": [
+        "scaffolding on HTTPServer2"
+      ],
+      "Server-Timing": [
+        "gfet4t7; dur=8185"
+      ],
+      "Vary": [
+        "Origin",
+        "X-Origin",
+        "Referer"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ],
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Gemini-Service-Tier": [
+        "standard"
+      ],
+      "X-Xss-Protection": [
+        "0"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Hello! How can I help you today?",
+            "thoughtSignature": "EqQBCqEBAVjVB3voHOqlKFTxsaaHalE7VwZbgyMylB2Iytb0ihe3IIpwAIclaqx8Y+lDKv3uOwlPmnZG0O7LRu3iSsL1vWW/Yag4bvV6yIED4wsN7OHutGX92FuoWxoR1GCaQM9KTW5lTRDShka5esPBWbKETYiYiHJ2mU6amau7k1XxFLU47YHp2sdiMH1qZV/qWA8GhDTPUypp16zsQ5U4sm63RIs="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "H-Era-DwG5OOmNMPxoHlEQ",
+  "usageMetadata": {
+    "candidatesTokenCount": 9,
+    "promptTokenCount": 60,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 60
+      }
+    ],
+    "totalTokenCount": 69,
+    "serviceTier": "standard"
+  }
+}
+
+=== 2026-12-23T20:26:48+05:30 [DEBUG] ===
+gemini request
+{
+  "config": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "be wise"
+        }
+      ],
+      "role": "user"
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "description": "Read the contents of a file.",
+            "name": "read_file",
+            "parametersJsonSchema": {
+              "properties": {
+                "path": {
+                  "description": "Path of the file to read",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "hello"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "Hello! How can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file notes.txt"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "gemini-2.5-flash"
+}
+
+=== 2026-12-23T20:26:52+05:30 [DEBUG] ===
+gemini raw response
+{
+  "sdkHttpResponse": {
+    "headers": {
+      "Alt-Svc": [
+        "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ],
+      "Date": [
+        "Wed, 23 Dec 2026 14:56:52 GMT"
+      ],
+      "Server": [
+        "scaffolding on HTTPServer2"
+      ],
+      "Server-Timing": [
+        "gfet4t7; dur=3934"
+      ],
+      "Vary": [
+        "Origin",
+        "X-Origin",
+        "Referer"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ],
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Gemini-Service-Tier": [
+        "standard"
+      ],
+      "X-Xss-Protection": [
+        "0"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "functionCall": {
+              "id": "call_17631223183520016353",
+              "args": {
+                "path": "notes.txt"
+              },
+              "name": "read_file"
+            },
+            "thoughtSignature": "EqMBCqABAVjVB3sJgiJr4kIKJjXVGEv6okbWr6HbUds0zRF9QjCflVRan5FUq789wTnrvgn+JhCcFXhpSefjinSbHxt463QHnC+76mHOtVIiPVkHrNfE1jrSxxik2r8GqHI8pQBqoTygp5Uq9TDxm609wP0INiTEFFD0xLVcYdmJ212q4XxS3lguyrZKF8syfghxm8DFiQ/k37TxgJmqrEVAvDi3MA=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishMessage": "Model generated function call(s).",
+      "finishReason": "STOP"
+    }
+  ],
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "MeEra4iPAeq94t4Po77m-QI",
+  "usageMetadata": {
+    "candidatesTokenCount": 18,
+    "promptTokenCount": 76,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 76
+      }
+    ],
+    "totalTokenCount": 94,
+    "serviceTier": "standard"
+  }
+}
+
+=== 2026-12-23T20:26:52+05:30 [DEBUG] ===
+gemini request
+{
+  "config": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "be wise"
+        }
+      ],
+      "role": "user"
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "description": "Read the contents of a file.",
+            "name": "read_file",
+            "parametersJsonSchema": {
+              "properties": {
+                "path": {
+                  "description": "Path of the file to read",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "hello"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "Hello! How can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file notes.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_17631223183520016353",
+            "args": {
+              "path": "notes.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqMBCqABAVjVB3sJgiJr4kIKJjXVGEv6okbWr6HbUds0zRF9QjCflVRan5FUq789wTnrvgn+JhCcFXhpSefjinSbHxt463QHnC+76mHOtVIiPVkHrNfE1jrSxxik2r8GqHI8pQBqoTygp5Uq9TDxm609wP0INiTEFFD0xLVcYdmJ212q4XxS3lguyrZKF8syfghxm8DFiQ/k37TxgJmqrEVAvDi3MA=="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_17631223183520016353",
+            "name": "read_file",
+            "response": {
+              "content": "[happie@happie harness]$ go run  ./cmd/harness\nbello\ngemini-2.5-flash\nin repl\n\u003e hello \nHello. Peace be with you. How may I help you navigate your thoughts or questions today?\n\u003e oh wise man remember something for me \nI am listening. Tell me what you need held in memory, and I shall keep it safe for you. What is it?\n\u003e banana \nConsider it held. \n\nA simple word, yet loaded with potential. Is it a grocery reminder, a slip of comedy, or perhaps a symbol of something greater? No matter; the banana is now safely stored in the vaults of my memory. \n\nWhenever you need it, just ask. What shall we do with it now?\n\u003e its the symbol of a new beginning \nA humble fruit, yet how fitting. \n\nThe banana is peeled away from its past to reveal what is sweet and nourishing within. It bends toward the sun, and even in its final, overripe stage, it returns to the earth to feed the soil for the next growth. \n\nEvery great journey often begins with the most unassuming steps. A new beginning does not require grand trumpets; sometimes, it only requires a banana. \n\nI shall hold both the word and its deeper meaning for you. What is the first step of this new beginning you are taking?\n\u003e whats was the word i asked you to hold again \nThat word was **banana**. \n\nAnd I have kept it safe for you, along with the new beginning it represents. What would you like to do with it next?\n\u003e eat it\nThen eat it, and let the sweetness of this new beginning nourish you. \n\nEvery ending—and every beginning—deserves to be tasted. Enjoy your fruit, and may this moment be the start of something good.\n"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "gemini-2.5-flash"
+}
+
+=== 2026-12-23T20:26:56+05:30 [DEBUG] ===
+gemini raw response
+{
+  "sdkHttpResponse": {
+    "headers": {
+      "Alt-Svc": [
+        "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ],
+      "Date": [
+        "Wed, 23 Dec 2026 14:56:55 GMT"
+      ],
+      "Server": [
+        "scaffolding on HTTPServer2"
+      ],
+      "Server-Timing": [
+        "gfet4t7; dur=3006"
+      ],
+      "Vary": [
+        "Origin",
+        "X-Origin",
+        "Referer"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ],
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Gemini-Service-Tier": [
+        "standard"
+      ],
+      "X-Xss-Protection": [
+        "0"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "It looks like you've shared a transcript of a conversation where you stored the word \"banana\" as a symbol of a new beginning, and then decided to \"eat it\"! \n\nHow can I help you today?",
+            "thoughtSignature": "EqMBCqABAVjVB3uWTGYcZ7sDqWC6GKLjcbXi4ZaWZf7yETmiYgnOXH/MPaKTC8H8Fhyl+uiEzaX3sprZjhh0LJB/8RTN/5Ut1bfFPHPdgth5XG8vE6952KjBSfxb5qOZvSRfqMcjCroCdl6jnWSwxjB+TTh7+c4VK4niYBd4kWijsWI2+UBArJF2eMhEpOz2IdBGEHyLMvfvA34xwGEmDhvdlu2fqg=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "NOEra8iRO8Lu694PyNmDEA",
+  "usageMetadata": {
+    "candidatesTokenCount": 45,
+    "promptTokenCount": 499,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 499
+      }
+    ],
+    "totalTokenCount": 544,
+    "serviceTier": "standard"
+  }
+}
+
+=== 2026-12-23T20:27:46+05:30 [DEBUG] ===
+gemini request
+{
+  "config": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "be wise"
+        }
+      ],
+      "role": "user"
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "description": "Read the contents of a file.",
+            "name": "read_file",
+            "parametersJsonSchema": {
+              "properties": {
+                "path": {
+                  "description": "Path of the file to read",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "hello"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "Hello! How can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file notes.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_17631223183520016353",
+            "args": {
+              "path": "notes.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqMBCqABAVjVB3sJgiJr4kIKJjXVGEv6okbWr6HbUds0zRF9QjCflVRan5FUq789wTnrvgn+JhCcFXhpSefjinSbHxt463QHnC+76mHOtVIiPVkHrNfE1jrSxxik2r8GqHI8pQBqoTygp5Uq9TDxm609wP0INiTEFFD0xLVcYdmJ212q4XxS3lguyrZKF8syfghxm8DFiQ/k37TxgJmqrEVAvDi3MA=="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_17631223183520016353",
+            "name": "read_file",
+            "response": {
+              "content": "[happie@happie harness]$ go run  ./cmd/harness\nbello\ngemini-2.5-flash\nin repl\n\u003e hello \nHello. Peace be with you. How may I help you navigate your thoughts or questions today?\n\u003e oh wise man remember something for me \nI am listening. Tell me what you need held in memory, and I shall keep it safe for you. What is it?\n\u003e banana \nConsider it held. \n\nA simple word, yet loaded with potential. Is it a grocery reminder, a slip of comedy, or perhaps a symbol of something greater? No matter; the banana is now safely stored in the vaults of my memory. \n\nWhenever you need it, just ask. What shall we do with it now?\n\u003e its the symbol of a new beginning \nA humble fruit, yet how fitting. \n\nThe banana is peeled away from its past to reveal what is sweet and nourishing within. It bends toward the sun, and even in its final, overripe stage, it returns to the earth to feed the soil for the next growth. \n\nEvery great journey often begins with the most unassuming steps. A new beginning does not require grand trumpets; sometimes, it only requires a banana. \n\nI shall hold both the word and its deeper meaning for you. What is the first step of this new beginning you are taking?\n\u003e whats was the word i asked you to hold again \nThat word was **banana**. \n\nAnd I have kept it safe for you, along with the new beginning it represents. What would you like to do with it next?\n\u003e eat it\nThen eat it, and let the sweetness of this new beginning nourish you. \n\nEvery ending—and every beginning—deserves to be tasted. Enjoy your fruit, and may this moment be the start of something good.\n"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "It looks like you've shared a transcript of a conversation where you stored the word \"banana\" as a symbol of a new beginning, and then decided to \"eat it\"! \n\nHow can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file ./notes2.txt"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "gemini-2.5-flash"
+}
+
+=== 2026-12-23T20:27:47+05:30 [DEBUG] ===
+gemini raw response
+{
+  "sdkHttpResponse": {
+    "headers": {
+      "Alt-Svc": [
+        "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ],
+      "Date": [
+        "Wed, 23 Dec 2026 14:57:47 GMT"
+      ],
+      "Server": [
+        "scaffolding on HTTPServer2"
+      ],
+      "Server-Timing": [
+        "gfet4t7; dur=580"
+      ],
+      "Vary": [
+        "Origin",
+        "X-Origin",
+        "Referer"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ],
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Gemini-Service-Tier": [
+        "standard"
+      ],
+      "X-Xss-Protection": [
+        "0"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "functionCall": {
+              "id": "call_436849780017259036",
+              "args": {
+                "path": "./notes2.txt"
+              },
+              "name": "read_file"
+            },
+            "thoughtSignature": "EqQBCqEBAVjVB3t3pICapqpN8HjGahuqzAR2LxLO3cCIfVIsf4vELVnCNuCbYOqp8qLutFwEHOy/GOAuXM+4rqt0nM+pTPxofwZNOJ+zO0p+aSbzSUof2/+4we5mwZdOlffPm+do7qrb9oZFrs8n0Wla7M7wlwCo5qNJAbiQWRiUg2lsK4W13wTVE10N9Fg60daAnJ1VaCMRTtnmJgrARbr+J4FKTkY="
+          }
+        ],
+        "role": "model"
+      },
+      "finishMessage": "Model generated function call(s).",
+      "finishReason": "STOP"
+    }
+  ],
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "auEra6SNNerKqfkPzpfP6QI",
+  "usageMetadata": {
+    "candidatesTokenCount": 20,
+    "promptTokenCount": 553,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 553
+      }
+    ],
+    "totalTokenCount": 573,
+    "serviceTier": "standard"
+  }
+}
+
+=== 2026-12-23T20:27:47+05:30 [DEBUG] ===
+gemini request
+{
+  "config": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "be wise"
+        }
+      ],
+      "role": "user"
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "description": "Read the contents of a file.",
+            "name": "read_file",
+            "parametersJsonSchema": {
+              "properties": {
+                "path": {
+                  "description": "Path of the file to read",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "hello"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "Hello! How can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file notes.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_17631223183520016353",
+            "args": {
+              "path": "notes.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqMBCqABAVjVB3sJgiJr4kIKJjXVGEv6okbWr6HbUds0zRF9QjCflVRan5FUq789wTnrvgn+JhCcFXhpSefjinSbHxt463QHnC+76mHOtVIiPVkHrNfE1jrSxxik2r8GqHI8pQBqoTygp5Uq9TDxm609wP0INiTEFFD0xLVcYdmJ212q4XxS3lguyrZKF8syfghxm8DFiQ/k37TxgJmqrEVAvDi3MA=="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_17631223183520016353",
+            "name": "read_file",
+            "response": {
+              "content": "[happie@happie harness]$ go run  ./cmd/harness\nbello\ngemini-2.5-flash\nin repl\n\u003e hello \nHello. Peace be with you. How may I help you navigate your thoughts or questions today?\n\u003e oh wise man remember something for me \nI am listening. Tell me what you need held in memory, and I shall keep it safe for you. What is it?\n\u003e banana \nConsider it held. \n\nA simple word, yet loaded with potential. Is it a grocery reminder, a slip of comedy, or perhaps a symbol of something greater? No matter; the banana is now safely stored in the vaults of my memory. \n\nWhenever you need it, just ask. What shall we do with it now?\n\u003e its the symbol of a new beginning \nA humble fruit, yet how fitting. \n\nThe banana is peeled away from its past to reveal what is sweet and nourishing within. It bends toward the sun, and even in its final, overripe stage, it returns to the earth to feed the soil for the next growth. \n\nEvery great journey often begins with the most unassuming steps. A new beginning does not require grand trumpets; sometimes, it only requires a banana. \n\nI shall hold both the word and its deeper meaning for you. What is the first step of this new beginning you are taking?\n\u003e whats was the word i asked you to hold again \nThat word was **banana**. \n\nAnd I have kept it safe for you, along with the new beginning it represents. What would you like to do with it next?\n\u003e eat it\nThen eat it, and let the sweetness of this new beginning nourish you. \n\nEvery ending—and every beginning—deserves to be tasted. Enjoy your fruit, and may this moment be the start of something good.\n"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "It looks like you've shared a transcript of a conversation where you stored the word \"banana\" as a symbol of a new beginning, and then decided to \"eat it\"! \n\nHow can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file ./notes2.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_436849780017259036",
+            "args": {
+              "path": "./notes2.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqQBCqEBAVjVB3t3pICapqpN8HjGahuqzAR2LxLO3cCIfVIsf4vELVnCNuCbYOqp8qLutFwEHOy/GOAuXM+4rqt0nM+pTPxofwZNOJ+zO0p+aSbzSUof2/+4we5mwZdOlffPm+do7qrb9oZFrs8n0Wla7M7wlwCo5qNJAbiQWRiUg2lsK4W13wTVE10N9Fg60daAnJ1VaCMRTtnmJgrARbr+J4FKTkY="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_436849780017259036",
+            "name": "read_file",
+            "response": {
+              "error": "read file \"./notes2.txt\": open ./notes2.txt: no such file or directory"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "gemini-2.5-flash"
+}
+
+=== 2026-12-23T20:27:48+05:30 [DEBUG] ===
+gemini raw response
+{
+  "sdkHttpResponse": {
+    "headers": {
+      "Alt-Svc": [
+        "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ],
+      "Date": [
+        "Wed, 23 Dec 2026 14:57:48 GMT"
+      ],
+      "Server": [
+        "scaffolding on HTTPServer2"
+      ],
+      "Server-Timing": [
+        "gfet4t7; dur=809"
+      ],
+      "Vary": [
+        "Origin",
+        "X-Origin",
+        "Referer"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ],
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Gemini-Service-Tier": [
+        "standard"
+      ],
+      "X-Xss-Protection": [
+        "0"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "It appears that `./notes2.txt` does not exist or cannot be found. Let me know if you would like me to look for a different file or help you with something else!",
+            "thoughtSignature": "EqQBCqEBAVjVB3uT2vV+RtDBOyxampzBXuCXDS4jRQxE0M1CSl93DwUhV6sDytR0xrdVLb/gwiH1a48YMgSzC8Qg2yJ3PtIs//Et4z8k+L1GevAAcyKrOSTKrXCRAtRZLoIChtOBXiaGkUlFHiqB6ni0oeDqK0+26nVbhNDlh6mETSvXvVQs5wloJs9UbBwMC9bvDX6iKCQ3rvLNVvzaCpJXekuaIXA="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "a-Era6reJeiz4t4PsqHKqQc",
+  "usageMetadata": {
+    "candidatesTokenCount": 38,
+    "promptTokenCount": 606,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 606
+      }
+    ],
+    "totalTokenCount": 644,
+    "serviceTier": "standard"
+  }
+}
+
+=== 2026-12-23T20:30:29+05:30 [DEBUG] ===
+gemini request
+{
+  "config": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "be wise"
+        }
+      ],
+      "role": "user"
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "description": "Read the contents of a file.",
+            "name": "read_file",
+            "parametersJsonSchema": {
+              "properties": {
+                "path": {
+                  "description": "Path of the file to read",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "hello"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "Hello! How can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file notes.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_17631223183520016353",
+            "args": {
+              "path": "notes.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqMBCqABAVjVB3sJgiJr4kIKJjXVGEv6okbWr6HbUds0zRF9QjCflVRan5FUq789wTnrvgn+JhCcFXhpSefjinSbHxt463QHnC+76mHOtVIiPVkHrNfE1jrSxxik2r8GqHI8pQBqoTygp5Uq9TDxm609wP0INiTEFFD0xLVcYdmJ212q4XxS3lguyrZKF8syfghxm8DFiQ/k37TxgJmqrEVAvDi3MA=="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_17631223183520016353",
+            "name": "read_file",
+            "response": {
+              "content": "[happie@happie harness]$ go run  ./cmd/harness\nbello\ngemini-2.5-flash\nin repl\n\u003e hello \nHello. Peace be with you. How may I help you navigate your thoughts or questions today?\n\u003e oh wise man remember something for me \nI am listening. Tell me what you need held in memory, and I shall keep it safe for you. What is it?\n\u003e banana \nConsider it held. \n\nA simple word, yet loaded with potential. Is it a grocery reminder, a slip of comedy, or perhaps a symbol of something greater? No matter; the banana is now safely stored in the vaults of my memory. \n\nWhenever you need it, just ask. What shall we do with it now?\n\u003e its the symbol of a new beginning \nA humble fruit, yet how fitting. \n\nThe banana is peeled away from its past to reveal what is sweet and nourishing within. It bends toward the sun, and even in its final, overripe stage, it returns to the earth to feed the soil for the next growth. \n\nEvery great journey often begins with the most unassuming steps. A new beginning does not require grand trumpets; sometimes, it only requires a banana. \n\nI shall hold both the word and its deeper meaning for you. What is the first step of this new beginning you are taking?\n\u003e whats was the word i asked you to hold again \nThat word was **banana**. \n\nAnd I have kept it safe for you, along with the new beginning it represents. What would you like to do with it next?\n\u003e eat it\nThen eat it, and let the sweetness of this new beginning nourish you. \n\nEvery ending—and every beginning—deserves to be tasted. Enjoy your fruit, and may this moment be the start of something good.\n"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "It looks like you've shared a transcript of a conversation where you stored the word \"banana\" as a symbol of a new beginning, and then decided to \"eat it\"! \n\nHow can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file ./notes2.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_436849780017259036",
+            "args": {
+              "path": "./notes2.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqQBCqEBAVjVB3t3pICapqpN8HjGahuqzAR2LxLO3cCIfVIsf4vELVnCNuCbYOqp8qLutFwEHOy/GOAuXM+4rqt0nM+pTPxofwZNOJ+zO0p+aSbzSUof2/+4we5mwZdOlffPm+do7qrb9oZFrs8n0Wla7M7wlwCo5qNJAbiQWRiUg2lsK4W13wTVE10N9Fg60daAnJ1VaCMRTtnmJgrARbr+J4FKTkY="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_436849780017259036",
+            "name": "read_file",
+            "response": {
+              "error": "read file \"./notes2.txt\": open ./notes2.txt: no such file or directory"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "It appears that `./notes2.txt` does not exist or cannot be found. Let me know if you would like me to look for a different file or help you with something else!"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "what do you remember about first file"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "gemini-2.5-flash"
+}
+
+=== 2026-12-23T20:30:45+05:30 [DEBUG] ===
+gemini request
+{
+  "config": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "be wise"
+        }
+      ],
+      "role": "user"
+    },
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "description": "Read the contents of a file.",
+            "name": "read_file",
+            "parametersJsonSchema": {
+              "properties": {
+                "path": {
+                  "description": "Path of the file to read",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "hello"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "Hello! How can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file notes.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_17631223183520016353",
+            "args": {
+              "path": "notes.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqMBCqABAVjVB3sJgiJr4kIKJjXVGEv6okbWr6HbUds0zRF9QjCflVRan5FUq789wTnrvgn+JhCcFXhpSefjinSbHxt463QHnC+76mHOtVIiPVkHrNfE1jrSxxik2r8GqHI8pQBqoTygp5Uq9TDxm609wP0INiTEFFD0xLVcYdmJ212q4XxS3lguyrZKF8syfghxm8DFiQ/k37TxgJmqrEVAvDi3MA=="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_17631223183520016353",
+            "name": "read_file",
+            "response": {
+              "content": "[happie@happie harness]$ go run  ./cmd/harness\nbello\ngemini-2.5-flash\nin repl\n\u003e hello \nHello. Peace be with you. How may I help you navigate your thoughts or questions today?\n\u003e oh wise man remember something for me \nI am listening. Tell me what you need held in memory, and I shall keep it safe for you. What is it?\n\u003e banana \nConsider it held. \n\nA simple word, yet loaded with potential. Is it a grocery reminder, a slip of comedy, or perhaps a symbol of something greater? No matter; the banana is now safely stored in the vaults of my memory. \n\nWhenever you need it, just ask. What shall we do with it now?\n\u003e its the symbol of a new beginning \nA humble fruit, yet how fitting. \n\nThe banana is peeled away from its past to reveal what is sweet and nourishing within. It bends toward the sun, and even in its final, overripe stage, it returns to the earth to feed the soil for the next growth. \n\nEvery great journey often begins with the most unassuming steps. A new beginning does not require grand trumpets; sometimes, it only requires a banana. \n\nI shall hold both the word and its deeper meaning for you. What is the first step of this new beginning you are taking?\n\u003e whats was the word i asked you to hold again \nThat word was **banana**. \n\nAnd I have kept it safe for you, along with the new beginning it represents. What would you like to do with it next?\n\u003e eat it\nThen eat it, and let the sweetness of this new beginning nourish you. \n\nEvery ending—and every beginning—deserves to be tasted. Enjoy your fruit, and may this moment be the start of something good.\n"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "It looks like you've shared a transcript of a conversation where you stored the word \"banana\" as a symbol of a new beginning, and then decided to \"eat it\"! \n\nHow can I help you today?"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "read file ./notes2.txt"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "id": "call_436849780017259036",
+            "args": {
+              "path": "./notes2.txt"
+            },
+            "name": "read_file"
+          },
+          "thoughtSignature": "EqQBCqEBAVjVB3t3pICapqpN8HjGahuqzAR2LxLO3cCIfVIsf4vELVnCNuCbYOqp8qLutFwEHOy/GOAuXM+4rqt0nM+pTPxofwZNOJ+zO0p+aSbzSUof2/+4we5mwZdOlffPm+do7qrb9oZFrs8n0Wla7M7wlwCo5qNJAbiQWRiUg2lsK4W13wTVE10N9Fg60daAnJ1VaCMRTtnmJgrARbr+J4FKTkY="
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "call_436849780017259036",
+            "name": "read_file",
+            "response": {
+              "error": "read file \"./notes2.txt\": open ./notes2.txt: no such file or directory"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "It appears that `./notes2.txt` does not exist or cannot be found. Let me know if you would like me to look for a different file or help you with something else!"
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "text": "what do you remember about first file"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "what do you remember about first file"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "gemini-2.5-flash"
+}
+
+=== 2026-12-23T20:30:50+05:30 [DEBUG] ===
+gemini raw response
+{
+  "sdkHttpResponse": {
+    "headers": {
+      "Alt-Svc": [
+        "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ],
+      "Date": [
+        "Wed, 23 Dec 2026 15:00:50 GMT"
+      ],
+      "Server": [
+        "scaffolding on HTTPServer2"
+      ],
+      "Server-Timing": [
+        "gfet4t7; dur=4176"
+      ],
+      "Vary": [
+        "Origin",
+        "X-Origin",
+        "Referer"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ],
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Gemini-Service-Tier": [
+        "standard"
+      ],
+      "X-Xss-Protection": [
+        "0"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "From the first file (`notes.txt`), I remember a conversation between you and a conversational AI (referred to as gemini-2.5-flash in a REPL):\n\n1. **The Core Memory:** You asked the AI to remember a"
+          },
+          {
+            "text": " word for you.\n2. **The Word:** That word was **\"banana.\"**\n3. **The Meaning:** You defined it as **\"the symbol of a new beginning,\"** and the AI embraced that metaphor, talking about peeling away the past, bending toward the sun, and nourishment.\n4. **The Resolution:** When you later asked what word you had asked it to hold, it reminded you it was \"banana,\" and when you said you wanted to **\"eat it,\"** it encouraged you to enjoy the fruit and let it nourish your new beginning.",
+            "thoughtSignature": "EqMBCqABAVjVB3s63XFfPS0u7c08ATkYvOHZzTwP0CoPcl4CkT9Jz5VW2irKL8IKqtlO3ceG9JVlOLqjDnCl3grC6XzZMm1dyRA0a3W5+ee1DU70W+Om4ms11t+qFjW0D7QYI06BvmnapVpQUvpKXyBbyCsyfEUoFau0cR1hJz1NfvgyAJQArXcMoLcKiwR7kMdDQGm4Q/uf/ztFVH7HS1r1/XWxjg=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "HuIra_2QBOGi694Psu-mQA",
+  "usageMetadata": {
+    "candidatesTokenCount": 169,
+    "promptTokenCount": 661,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 661
+      }
+    ],
+    "totalTokenCount": 830,
+    "serviceTier": "standard"
+  }
+}
+
