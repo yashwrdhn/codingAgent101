@@ -2,7 +2,10 @@ module harness
 
 go 1.27.5
 
-require google.golang.org/genai v1.85.0
+require (
+	github.com/google/uuid v1.6.0
+	google.golang.org/genai v1.85.0
+)
 
 require (
 	cloud.google.com/go v0.116.0 // indirect

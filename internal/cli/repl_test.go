@@ -3,117 +3,168 @@ package cli
 import (
 	"bytes"
 	"context"
-	"fmt"
-	"io"
+	"errors"
 	"strings"
 	"testing"
+
+	"harness/internal/conversations"
+	"harness/internal/llm"
 )
 
-type fakeHandler struct {
-	turns   []string
-	clears  int
-	runFunc func(ctx context.Context, input string) error
-	out     io.Writer
+type fakeProvider struct {
+	prompts []string
+	fn      func(ctx context.Context, req llm.Request) (llm.Response, error)
 }
 
-func (f *fakeHandler) RunTurn(ctx context.Context, input string) error {
-	f.turns = append(f.turns, input)
-	if f.runFunc != nil {
-		return f.runFunc(ctx, input)
+func (f *fakeProvider) Generate(ctx context.Context, req llm.Request) (llm.Response, error) {
+	f.prompts = append(f.prompts, req.Prompt)
+	if f.fn != nil {
+		return f.fn(ctx, req)
 	}
-	fmt.Fprintf(f.out, "echo: %s\n", input)
-	return nil
+	return llm.Response{Text: "echo: " + req.Prompt}, nil
 }
 
-func (f *fakeHandler) Clear() {
-	f.clears++
+func newTestManager() *conversation.Manager {
+	return conversation.NewManager(conversation.NewInMemoryRepository())
 }
 
-func TestREPLBasicCommands(t *testing.T) {
-	in := strings.NewReader("hello\n\n/clear\nworld\n/exit\nignored\n")
+func TestLoopMissingProvider(t *testing.T) {
+	loop := Loop{
+		Manager: newTestManager(),
+		In:      strings.NewReader("hello\n"),
+		Out:     &bytes.Buffer{},
+	}
+
+	err := loop.Run(context.Background())
+	if err == nil {
+		t.Fatal("expected error for missing provider, got nil")
+	}
+	if !strings.Contains(err.Error(), "missing llm provider") {
+		t.Fatalf("unexpected error: %v", err)
+	}
+}
+
+func TestLoopMissingManager(t *testing.T) {
+	loop := Loop{
+		Provider: &fakeProvider{},
+		In:       strings.NewReader("hello\n"),
+		Out:      &bytes.Buffer{},
+	}
+
+	err := loop.Run(context.Background())
+	if err == nil {
+		t.Fatal("expected error for missing manager, got nil")
+	}
+	if !strings.Contains(err.Error(), "missing conversation manager") {
+		t.Fatalf("unexpected error: %v", err)
+	}
+}
+
+func TestLoopPromptsAndExit(t *testing.T) {
+	for _, exitCmd := range []string{"exit", "quit"} {
+		t.Run(exitCmd, func(t *testing.T) {
+			in := strings.NewReader("hello\n   \nworld\n" + exitCmd + "\nignored\n")
+			var out bytes.Buffer
+			provider := &fakeProvider{}
+
+			loop := Loop{
+				Provider: provider,
+				Manager:  newTestManager(),
+				In:       in,
+				Out:      &out,
+			}
+
+			if err := loop.Run(context.Background()); err != nil {
+				t.Fatalf("Run returned error: %v", err)
+			}
+
+			if len(provider.prompts) != 2 || provider.prompts[0] != "hello" || provider.prompts[1] != "world" {
+				t.Fatalf("unexpected prompts: %v", provider.prompts)
+			}
+
+			got := out.String()
+			for _, want := range []string{"> ", "echo: hello\n", "echo: world\n"} {
+				if !strings.Contains(got, want) {
+					t.Errorf("output missing %q:\n%s", want, got)
+				}
+			}
+			if strings.Contains(got, "ignored") {
+				t.Errorf("input after %q should not be processed:\n%s", exitCmd, got)
+			}
+		})
+	}
+}
+
+func TestLoopEOF(t *testing.T) {
+	in := strings.NewReader("first\nsecond")
 	var out bytes.Buffer
-	h := &fakeHandler{out: &out}
+	provider := &fakeProvider{}
 
-	repl := NewREPL(in, &out, h, "/work/repo")
-	if err := repl.Run(context.Background()); err != nil {
+	loop := Loop{
+		Provider: provider,
+		Manager:  newTestManager(),
+		In:       in,
+		Out:      &out,
+	}
+
+	if err := loop.Run(context.Background()); err != nil {
+		t.Fatalf("Run returned error on EOF: %v", err)
+	}
+	if len(provider.prompts) != 2 || provider.prompts[0] != "first" || provider.prompts[1] != "second" {
+		t.Fatalf("unexpected prompts: %v", provider.prompts)
+	}
+}
+
+func TestLoopProviderErrorContinues(t *testing.T) {
+	in := strings.NewReader("fail\nok\nexit\n")
+	var out bytes.Buffer
+	provider := &fakeProvider{
+		fn: func(ctx context.Context, req llm.Request) (llm.Response, error) {
+			if req.Prompt == "fail" {
+				return llm.Response{}, errors.New("boom")
+			}
+			return llm.Response{Text: "recovered"}, nil
+		},
+	}
+
+	loop := Loop{
+		Provider: provider,
+		Manager:  newTestManager(),
+		In:       in,
+		Out:      &out,
+	}
+
+	if err := loop.Run(context.Background()); err != nil {
 		t.Fatalf("Run returned error: %v", err)
 	}
 
-	if len(h.turns) != 2 || h.turns[0] != "hello" || h.turns[1] != "world" {
-		t.Fatalf("unexpected turns: %v", h.turns)
-	}
-	if h.clears != 1 {
-		t.Fatalf("expected 1 clear, got %d", h.clears)
-	}
 	got := out.String()
-	for _, want := range []string{"harness (/work/repo)", "echo: hello", "Session cleared.", "echo: world"} {
-		if !strings.Contains(got, want) {
-			t.Errorf("output missing %q:\n%s", want, got)
-		}
+	if !strings.Contains(got, "error: boom\n") {
+		t.Errorf("expected provider error in output:\n%s", got)
+	}
+	if !strings.Contains(got, "recovered\n") {
+		t.Errorf("expected loop to continue after provider error:\n%s", got)
 	}
 }
 
-func TestREPLCancelActiveTurn(t *testing.T) {
-	in := strings.NewReader("slow\nafter\n/exit\n")
-	var out bytes.Buffer
-
-	started := make(chan struct{})
-	h := &fakeHandler{out: &out}
-	h.runFunc = func(ctx context.Context, input string) error {
-		if input == "slow" {
-			close(started)
-			<-ctx.Done()
-			return ctx.Err()
-		}
-		fmt.Fprintf(&out, "echo: %s\n", input)
-		return nil
-	}
-
-	repl := NewREPL(in, &out, h, "/work/repo")
-
-	done := make(chan error, 1)
-	go func() {
-		done <- repl.Run(context.Background())
-	}()
-
-	<-started
-	if !repl.CancelTurn() {
-		t.Fatal("expected CancelTurn to return true for active turn")
-	}
-
-	if err := <-done; err != nil {
-		t.Fatalf("Run returned error: %v", err)
-	}
-
-	got := out.String()
-	if !strings.Contains(got, "[turn canceled]") {
-		t.Errorf("expected cancellation message in output:\n%s", got)
-	}
-	if !strings.Contains(got, "echo: after") {
-		t.Errorf("expected REPL to continue after canceled turn:\n%s", got)
-	}
-}
-
-func TestREPLCancelIdleContext(t *testing.T) {
-	pr, pw := io.Pipe()
-	defer pw.Close()
-
-	var out bytes.Buffer
-	h := &fakeHandler{out: &out}
-	repl := NewREPL(pr, &out, h, "/work/repo")
-
-	if repl.CancelTurn() {
-		t.Fatal("expected CancelTurn to return false when idle")
-	}
-
+func TestLoopContextCanceled(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
-	done := make(chan error, 1)
-	go func() {
-		done <- repl.Run(ctx)
-	}()
-
 	cancel()
-	if err := <-done; err != nil {
-		t.Fatalf("Run returned error: %v", err)
+
+	var out bytes.Buffer
+	provider := &fakeProvider{}
+	loop := Loop{
+		Provider: provider,
+		Manager:  newTestManager(),
+		In:       strings.NewReader("hello\n"),
+		Out:      &out,
+	}
+
+	err := loop.Run(ctx)
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("expected context.Canceled, got %v", err)
+	}
+	if len(provider.prompts) != 0 {
+		t.Fatalf("expected no prompts sent when context is canceled, got %v", provider.prompts)
 	}
 }

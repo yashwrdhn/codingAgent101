@@ -9,7 +9,7 @@ import (
 
 	"harness/internal/cli"
 	"harness/internal/llm"
-
+	"harness/internal/conversations"
 )
 
 type Config struct {
@@ -35,10 +35,13 @@ func main(){
 		os.Exit(1)
 	}
 
+
 	var provider llm.Provider = llm.NewGeminiProvider(client, cfg.Model)
+	repo := conversation.NewInMemoryRepository()
+	mgr := conversation.NewManager(repo)
 
 	if len(os.Args) == 1{
-		handler := cli.Loop{Provider: provider}
+		handler := cli.Loop{Provider: provider, Manager: mgr}
 		if err := handler.Run(ctx); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
